@@ -39,6 +39,26 @@ From here, you should now have an IP to connect to. Open a web browser, enter th
 Click next, double-check every detail, and hit finish. 
 
 ### pfSense Setup
+Once into the vm, press enter through the entire setup, select your storage, say yes to wiping it, and continue until the reboot page, then follow these steps:  
+* exit the VM, power it off
+* right click the VM > Edit Settings > switch cd/dvd drive to host device  
+Create a snapshot, and then power on the machine. 
+
+now we are going to set up the WAN. When prompted, enter vmx0, and hit enter, wait until it loads into the standard view. 
+* enter 2 > then no to DHCP for WAN > enter WAN IP > enter LAN IP > Enter Default Gateway > no all other options  
+
+Pause and go to Setup MGMT.
+
+### Setup MGMT
+initial setup will be the same as fw, follow this guide: 
+* Select the VM management page and select New VM   
+* select new vm > and name and configure it as follows: 
+<img width="432" height="202" alt="image" src="https://github.com/user-attachments/assets/2546b697-c807-4978-a646-cfea5bbd04d1" />
+
+  
+
+
+
 
 Chrome Remote Desktop Linux Setup   
 Set up via SSH, begin, click on Debian package link, download, install directly from the command line, click authorize, use Debian Linux command with/ token, set up PIN, should work.
