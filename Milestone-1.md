@@ -44,8 +44,10 @@ Once into the vm, press enter through the entire setup, select your storage, say
 * right click the VM > Edit Settings > switch cd/dvd drive to host device  
 Create a snapshot, and then power on the machine. 
 
-now we are going to set up the WAN. When prompted, enter vmx0, and hit enter, wait until it loads into the standard view. 
-* enter 2 > then no to DHCP for WAN > enter WAN IP > enter LAN IP > Enter Default Gateway > no all other options  
+now we are going to set up the WAN. When prompted, enter vmx0 for wan, vmx1 for lan, and hit enter, wait until it loads into the standard view. 
+* enter 2 > 1 > then no to DHCP for WAN > enter WAN IP > enter LAN IP > Enter Default Gateway > no all other options  
+* to setup lan, enter 2 > 2 > no dhcp for lan, enter wan ip, 
+
 
 Pause and go to Setup MGMT.
 
@@ -53,10 +55,28 @@ Pause and go to Setup MGMT.
 initial setup will be the same as fw, follow this guide: 
 * Select the VM management page and select New VM   
 * select new vm > and name and configure it as follows: 
-<img width="432" height="202" alt="image" src="https://github.com/user-attachments/assets/2546b697-c807-4978-a646-cfea5bbd04d1" />
+<img width="432" height="202" alt="image" src="https://github.com/user-attachments/assets/2546b697-c807-4978-a646-cfea5bbd04d1" />   
 
-  
 
+* Select the CD/DVD drive dropdown > Database ISO File, and locate your Xubuntu ISO file  
+Click next, double-check every detail, and hit finish.  
+* next, enter through installation, select minimal installation, create basic user and password.   
+* when you reach the restart, power off, remove cd/dvd ISO, and power on
+* !! Take a Snapshot !!   
+
+Configuring the Network   
+* Click on the network icon > IPV4 Settings > Automatic to Manual 
+* Select Add under addresses, and configure as so:  
+<img width="827" height="305" alt="image" src="https://github.com/user-attachments/assets/fac60164-4031-4213-b60a-f6d662d92252" />    
+
+Select Save, and exit out.   
+ 
+### Finishing pfSense Setup
+Now that you have mgmt configured, open firefox on the box and navigate to the interal ip from pfSense. 
+
+currently stuck with final pfsense config. will come back
+
+ 
 
 
 
