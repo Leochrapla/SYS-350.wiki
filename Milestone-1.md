@@ -69,20 +69,20 @@ Configuring the Network
 * Select Add under addresses, and configure as so:  
 <img width="827" height="305" alt="image" src="https://github.com/user-attachments/assets/fac60164-4031-4213-b60a-f6d662d92252" />    
 
-Select Save, and exit out.   
+Select Save, and exit.   
  
 ### Finishing pfSense Setup
-Now that you have mgmt configured, open firefox on the box and navigate to the interal ip from pfSense. 
+Now that you have mgmt configured, open Firefox on the box and navigate to the internal IP from pfSense. 
 
-currently stuck with final pfsense config. will come back
+Go through setup, Hostname: pf2 > Domain: leo.local > DNS: 1.1.1.1
+Reboot, and finish setup. 
 
- 
+ Overall, this process was not too bad. Going through each step and taking notes at the same time helped with thoroughness. I did have an issue at the end, with mgmt connectivity. While I got the firewall setup completely, I was not able to get dns or ip pings to work. 
 
-
-
+//
 Chrome Remote Desktop Linux Setup   
 Set up via SSH, begin, click on Debian package link, download, install directly from the command line, click authorize, use Debian Linux command with/ token, set up PIN, should work.
-
+//
 
  
   
