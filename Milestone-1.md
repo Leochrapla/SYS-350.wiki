@@ -78,7 +78,8 @@ Go through setup, Hostname: pf2 > Domain: leo.local > DNS: 1.1.1.1
 Reboot, and finish setup. 
 
  Overall, this process was not too bad. Going through each step and taking notes at the same time helped with thoroughness. I did have an issue at the end, with mgmt connectivity. While I got the firewall setup completely, I was not able to get dns or ip pings to work. 
-
+UPDATE: 
+I was able to fix it with Ryan's help; turns out the firewall was set to 350 internal for both network adapters, not letting it bridge to the leading network. Fixed this and everything worked. 
 //
 Chrome Remote Desktop Linux Setup   
 Set up via SSH, begin, click on Debian package link, download, install directly from the command line, click authorize, use Debian Linux command with/ token, set up PIN, should work.
