@@ -40,10 +40,15 @@ Select DNS within server manager and right click on your server
 * it will say that it cannot creata ptr zone, so go to Reverse lookup zones, and add a new zone > 10.0.17 as the zone 
 * now go back to forward lookup zones, make sure fw-01 and dc1-leo have reverse lookup zones 
 * create one for mgmt-01 (10.0.17.100) and vCenter(10.0.17.3) which we have not created yet
-* also do one for SuperX (192.168.3.152)
+* also do one for Super2 (192.168.3.152)
 
 ## Installing vCenter 
 start by going to mgmgt01 - change the cd to vcsa, connect it, and power on
+* once you are in you need to go back to settings and select connect again
+* it should pop up with the cd, then navigate to linux UI installer > linux 64 > open terminal in this folder > run ```./installer``` to open the UI isntaller   
+* hit install > next > set name to super1.leo.local > admin to root > and set a secure password
+* 
+
 
 
 
