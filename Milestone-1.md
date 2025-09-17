@@ -45,7 +45,7 @@ Once into the vm, press enter through the entire setup, select your storage, say
 Create a snapshot, and then power on the machine. 
 
 now we are going to set up the WAN. When prompted, enter vmx0 for wan, vmx1 for lan, and hit enter, wait until it loads into the standard view. 
-* enter 2 > 1 > then no to DHCP for WAN > enter WAN IP > enter LAN IP > Enter Default Gateway > no all other options  
+* enter 2 > 1 > then no to DHCP for WAN > enter WAN IP (192.168.3.12)> enter LAN IP (192.168.3.250)> Enter Default Gateway > no all other options  
 * to setup lan, enter 2 > 2 > no dhcp for lan, enter wan ip, 
 
 
