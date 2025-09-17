@@ -20,8 +20,6 @@ next, open powershell. for me, my search bar did not work so i had to go to this
 Click the network button in the bottom right corner and select change adaptor settings
 * right click eth0 > properties > select ipv4 > select set manually, enter the following information: 
 
-### DC1 dns/ADDS setup
-
 ### DC1 Domain Controller setup
 * select new forest, and enter in leo.local 
 * type a password, hit next through to the prereq check 
@@ -49,7 +47,27 @@ start by going to mgmgt01 - change the cd to vcsa, connect it, and power on
 * hit install > next > set name to super1.leo.local > admin to root > and set a secure password
 * name the VM vcenter, set another root password > select small for settings > THIN PROVISION. 
 * Fill the next page with the following info: 
-<img width="415" height="328" alt="image" src="https://github.com/user-attachments/assets/936cea6a-eea0-4096-996b-104c18b357bc" />
+<img width="415" height="328" alt="image" src="https://github.com/user-attachments/assets/936cea6a-eea0-4096-996b-104c18b357bc" />  
+* after, make sure everything is ready > install stage 1!
+* once stage 1 is done, move on to stage 2, and select sync with exsi host, leave ssh disabled
+* enter in vsphere.local for you sso, enter a strong password > opt out of the next screen, and install again!
+* after completion, navigate to vcenter.leo.local in a web browser and sign in using adminstrator@vsphere.local
+* next to update it, navigate to https://vcenter.leo.local:5480 and login with you root info
+* navigate to update > check updates for CD-ROM and URL. atp i was unable to update so i skipped this step
+now, we will install a datacenter 
+* right click your vcenter > new data center > named SYS-350 
+* right click SYS-350 > add new host > name super2.leo.local
+* enter in your root credentials > next > next through eval 
+Done with Vsphere config!   
+
+### SSO Integration
+Begin by joining vCenter to the domain 
+* go to administration > Single sign on > Configuration > login with credentials 
+* then go to add, and make sure you add it in as an identity, then reboot
+* after reboot, go to administration > global permissions > Add > select leo.local > add your user to adminstrator 
+* now logout, log back in, and you are done!!!
+
+
 
 
 
