@@ -47,7 +47,10 @@ start by going to mgmgt01 - change the cd to vcsa, connect it, and power on
 * once you are in you need to go back to settings and select connect again
 * it should pop up with the cd, then navigate to linux UI installer > linux 64 > open terminal in this folder > run ```./installer``` to open the UI isntaller   
 * hit install > next > set name to super1.leo.local > admin to root > and set a secure password
-* 
+* name the VM vcenter, set another root password > select small for settings > THIN PROVISION. 
+* Fill the next page with the following info: 
+<img width="415" height="328" alt="image" src="https://github.com/user-attachments/assets/936cea6a-eea0-4096-996b-104c18b357bc" />
+
 
 
 
