@@ -47,7 +47,8 @@ start by going to mgmgt01 - change the cd to vcsa, connect it, and power on
 * hit install > next > set name to super1.leo.local > admin to root > and set a secure password
 * name the VM vcenter, set another root password > select small for settings > THIN PROVISION. 
 * Fill the next page with the following info: 
-<img width="415" height="328" alt="image" src="https://github.com/user-attachments/assets/936cea6a-eea0-4096-996b-104c18b357bc" />  
+<img width="415" height="328" alt="image" src="https://github.com/user-attachments/assets/936cea6a-eea0-4096-996b-104c18b357bc" />     
+ 
 * after, make sure everything is ready > install stage 1!
 * once stage 1 is done, move on to stage 2, and select sync with exsi host, leave ssh disabled
 * enter in vsphere.local for you sso, enter a strong password > opt out of the next screen, and install again!
