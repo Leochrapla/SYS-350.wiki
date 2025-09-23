@@ -13,13 +13,13 @@ turn on vm and begin setup
 * create user and set root password
 * select disk, then select begin installation 
 after reboot, we will begin to setup the network 
-* ``` nano /etc/sysconfig/network-scripts/ifcfg-ens160 ```
-* enter in the following information: 
-<img width="196" height="158" alt="image" src="https://github.com/user-attachments/assets/2586e2e3-8f36-465a-aa35-59b2ff3b0264" />   
+* enter `nmtui` > edit connection > ens192 > ipv4 configuration to manual > enter the following: 
+<img width="657" height="215" alt="image" src="https://github.com/user-attachments/assets/e3a3b07a-ece2-44da-b63b-8e3ea940f64e" /
 
+* exit until edit hostname, then enter web01-leo
 * now restart your network with ```systemctl restart NetworkMananger```
 
-Now we will install apache and setup a simple webserver
+Now we will install Apache and set up a simple webserver
 ```
    sudo dnf update -y
    sudo dnf install httpd -y
@@ -66,7 +66,11 @@ Now go to MGMT(OPT2) and add the following rule:
  
 Add a rule that allows LAN to DMZ: 
 * Action: Pass
-* Interface: 
+* Interface: LAN
+* Source: LAN net
+* Destination: DMZ net
+
+
 
 
 
