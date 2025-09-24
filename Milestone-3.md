@@ -75,7 +75,8 @@ Add a rule that allows MGMT to the internet:
 * IPV4 TCP/UDP
 * Interface: MGMT
 * Source: OPT2
-* Destination: any 
+* Destination: any   
+
 Add a rule that allows MGMT to ping:
 * Action: Pass
 * IPV4 ICMP 
