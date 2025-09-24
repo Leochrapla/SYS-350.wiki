@@ -70,6 +70,21 @@ Add a rule that allows LAN to DMZ:
 * Source: LAN net
 * Destination: DMZ net
 
+Add a rule that allows MGMT to the internet:
+* Action: Pass
+* IPV4 TCP/UDP
+* Interface: MGMT
+* Source: OPT2
+* Destination: any 
+Add a rule that allows MGMT to ping:
+* Action: Pass
+* IPV4 ICMP 
+* Interface: MGMT
+* Source: OPT2
+* Destination: any 
+
+
+
 
 
 
