@@ -50,6 +50,44 @@ go through the usual steps of setting up a new Xubuntu VM, on 350-internal with 
 * also, install perl: `sudo apt install -y perl`
 now exit, shut down, and take a snapshot called base
 
+### creating the template
+* on VSphere navigate to template1 > actions > Template > Convert to template > confirm 
+* next, go to the three line menu > Policy and Profiles > VM Customization Specification > New > name it Ubuntu Specification > select linux for Target guest OS > and enter the following info as you create it:   
+<img width="597" height="433" alt="image" src="https://github.com/user-attachments/assets/c8714edb-46bc-4950-b05c-a82fe534c169" />
+ 
+now you have a template to create VMs from 
+
+### Create a VM from a Template 
+* Right Click SYS-350 > Add a new vm > Select Deploy from template 
+* Select Data Center > Template1 > name it Ubuntu01-leo > next > Select Customize the operating system > Select Ubuntu Specification on the next screen. Click Finish. 
+Congratulations, you have created a VM from a template!
+
+### Repeating steps with rocky VM 
+* go through the usual steps of setting up a vm, this time using centOS8, with a rocky 8 iso attached. make sure to thin provision. name it rockytemplate
+* create a deployer user, root password, and select your disk. 
+* Finish the installation. before restart, powerdown > remove iso > start
+* once in, login as root, and run the following commands to install vmware tools and perl
+* 'dnf update -y' then 'dnf install -y open-vm-tools'
+* install perl: 'dnf install -y perl'   
+
+now we are going to create the template: 
+* same steps as above: rockytemplate > actions > Template > Convert to template > confirm 
+* next, go to the three line menu > Policy aization Specification > New > name it rocky8-Specification > select linux for Target guest OS > and enter the following info as you create it:     
+<img width="553" height="404" alt="image" src="https://github.com/user-attachments/assets/d332d4de-2bed-49c2-ae37-a1bd582136b4" />
+ 
+Now we are going to create the vm with the template:
+* same steps as last time, Right click 350 > New virtual machine > Deploy from template > Data Center > rockytemplate > name it rocky01-leo > next
+* select datastore1 > Thin Provision > Customize this operating system > select rocky8-Specification > set the following then hit finish: 
+<img width="482" height="323" alt="image" src="https://github.com/user-attachments/assets/ebd342ef-fc60-4569-99be-f8f3f62ac427" />   
+
+  
+ALL DONE!
+
+ 
+
+
+ 
+
 
 
  
