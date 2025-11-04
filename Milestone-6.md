@@ -17,4 +17,53 @@ Done!
 * go through selection, select your server, then Find Hyper-V on the mananger and select add
 * continue through selection, under hyperV select Ethernet8
 * press install 
-after install and restart, go to the tab
+after install and restart, go to the tab, log in, allow tools to update. 
+
+## VM creation 
+### pfSense VM Creation
+Begin by selecting Vitrual Machines in tools 
+ select add > New >  and enter in the following information: 
+
+Name: pfSense
+Virtual Cores: 2
+Memory: 4
+Virtual Switch: HyperV-Wan
+Storage 10gb
+
+Select create, and wait for the processes to finish
+After it is created, right click > settings 
+* select Networks > Add network adapter > Lan-Internal
+* select Security > uncheck Secure Boot
+*
+Done!
+
+### Win 11 VM Setup
+in order to setup my windows 11 VM I wored directly on the windows server instead of through Windows admin center.  
+* to start, navigate to Remote desktop on Windows admin center, and connect with your admin user and passwd   
+* next, select SUPER2 > New > Virtual Machine > Name it Windows 11
+* Gen 2 > 4096mb of ram > LAN-Internal 
+* now select, use existing Virtual hard disk and select the VHDX file > Finish
+* make sure to go into the settings and turn off secureboot under Security, and turn ON TPM
+<img width="317" height="181" alt="image" src="https://github.com/user-attachments/assets/96f16b8b-123a-40ba-b2e8-24c5ab7c81e8" />   
+
+Done!
+
+## VM Configuration
+
+### pfSense Configuration
+* begin by powering on the vm and connecting  
+* Press enter through all steps, select the storage module, and reboot
+* N for Vlans
+* enter in a wan interface name, I stuck with default hn0, do the same for LAN, but with hn1
+
+now lets configure the Wan and LAN Ip's  
+* for Wan enter 2 > 1 > then no to DHCP for WAN > enter WAN IP (192.168.3.12)> enter Defualt gateway (192.168.3.250)> Enter Default Gateway > no all other options
+* for lan enter 2 > 2> no to dhcp > enter lan ip (10.0.5.2/24) > no default gateway, no to everything else   
+
+Now go to your IP address in a browser, and configure the firewall 
+
+
+
+
+
+
