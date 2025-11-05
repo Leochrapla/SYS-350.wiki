@@ -69,7 +69,7 @@ now that we have that setup, navigate to 10.0.5.2 in your browser and go through
 ### DHCP Server Creation
 Now we are going to create a dhcp server. Navigate to pfSense> services > dhcp server > lan 
 * Select enable DHCP
-* Save 
+* Save   
 go back to the windows 11 machine, switch to dhcp, and now you are done!
 
 
