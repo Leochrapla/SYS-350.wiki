@@ -60,7 +60,18 @@ now lets configure the Wan and LAN Ip's
 * for Wan enter 2 > 1 > then no to DHCP for WAN > enter WAN IP (192.168.3.12)> enter Defualt gateway (192.168.3.250)> Enter Default Gateway > no all other options
 * for lan enter 2 > 2> no to dhcp > enter lan ip (10.0.5.2/24) > no default gateway, no to everything else   
 
-Now go to your IP address in a browser, and configure the firewall 
+In order to finish setup, navigate to your Windows IP and temporarily configure an IP. 
+I did the following settings: 
+<img width="487" height="367" alt="image" src="https://github.com/user-attachments/assets/a591b963-7a02-4162-9326-3f872f9bae08" />   
+
+now that we have that setup, navigate to 10.0.5.2 in your browser and go through all the setup settings, put in dns servers, reboot, and you are done!  
+
+### DHCP Server Creation
+Now we are going to create a dhcp server. Navigate to pfSense> services > dhcp server > lan 
+* Select enable DHCP
+* Save 
+go back to the windows 11 machine, switch to dhcp, and now you are done!
+
 
 
 
