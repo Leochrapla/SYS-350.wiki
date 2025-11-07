@@ -25,7 +25,19 @@ Done!
 
 ## Automation  
 
-### 
+### Powershell Commands
+Start VM:  
+` Stop-VM -Name "sonofubuntu" -Force `  
+Stop VM:    
+` Start-VM -Name "sonofubuntu" `  
+Checkpoint VM:   
+` Checkpoint-VM -Name "sonofubuntu" -SnapshotName "from cmd" `  
+VM Network Change:   
+` Conect-VMNetworkAdapter -VMName "sonofubuntu" -SwitchName "LAN-INTERNAL" `   
+
+### New VM and Powershell Script
+For my other OS, I chose Rocky9.6
+I followed all the steps for ubuntu to create the vm, snapshot it and power it off. I nanmed it rockybase, username leo
 
 
 
