@@ -68,7 +68,7 @@ Add-VMNetworkAdapter -VMName $CloneName -SwitchName (Get-VMNetworkAdapter -VMNam
 
 Write-Host "Linked clone '$CloneName' created successfully from '$BaseVMName'"
 ```
-
-
+### Reflection:  
+Automation in PowerShell compared to PyVimomi was both easier and harder at the same time. PyVimomi was easier for me initially because I have a much better understanding of Python, despite the steps and code required being much more complex. PowerShell proved to be a bit more challenging due to my unfamiliarity with the syntax, but it allowed for automation in a much more efficient manner, requiring fewer lines of code. 
 
 
