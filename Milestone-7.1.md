@@ -37,7 +37,37 @@ VM Network Change:
 
 ### New VM and Powershell Script
 For my other OS, I chose Rocky9.6
-I followed all the steps for ubuntu to create the vm, snapshot it and power it off. I nanmed it rockybase, username leo
+I followed all the steps for ubuntu to create the vm, snapshot it and power it off. I nanmed it rockybase, username deployer
+* once in, run `sudo dnf update -y` to update machine
+* next, run ` sudo dnf clean all` and `history -c` before shutting vm down.
+* take a snapshot!!  
+This is the script i created in powershell: 
+``` 
+$BaseVMName = "rockybase"
+$CloneName = "Rocky-Clone01"
+$CloneVMPath = "C:\Users\Public\Documents\Hyper-V\Virtual Hard Disks"
+
+$BaseVM = Get-VM -Name $BaseVMName
+$BaseVHD = Get-VMHardDiskDrive -VMName $BaseVMName
+$BaseVHDPath = $BaseVHD.Path
+
+if ($BaseVHDPath -like "*.avhdx") {
+    $VHD = Get-VHD -Path $BaseVHDPath
+    $BaseVHDPath = $VHD.ParentPath
+}
+
+$DiffDiskPath = Join-Path -Path $CloneVMPath -ChildPath "$CloneName.vhdx"
+
+New-VHD -Path $DiffDiskPath -ParentPath $BaseVHDPath -Differencing
+
+New-VM -Name $CloneName -MemoryStartupBytes $BaseVM.MemoryStartup -Generation $BaseVM.Generation -VHDPath $DiffDiskPath
+
+Set-VM -Name $CloneName -ProcessorCount $BaseVM.ProcessorCount
+
+Add-VMNetworkAdapter -VMName $CloneName -SwitchName (Get-VMNetworkAdapter -VMName $BaseVMName).SwitchName
+
+Write-Host "Linked clone '$CloneName' created successfully from '$BaseVMName'"
+```
 
 
 
