@@ -21,7 +21,9 @@ Now that we have our server and internet setup, lets install chrome to add CRD:
 *Chrome is installed! open it, Sign in, and install CRD
 
 
-## Openstack installation
-for this, we are going to be following the official openstack documentation
+## OpenStack installation
+for this, we are going to be following the official OpenStack documentation
 * in a terminal, run `sudo snap install openstack`
-* 
+* next we are going to prepare the device by installing openssh and creating passwordless login
+`sunbeam prepare-node-script --bootstrap | bash -x && newgrp snap_daemon` 
+* once this is done, the server is ready. now run `sunbeam cluster bootstrap --accept-defaults --role control,compute,storage` this will take a while
